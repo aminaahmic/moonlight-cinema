@@ -1,8 +1,8 @@
 # Moonlight Cinema
 
-Moonlight Cinema is a cinema reservation web application built as a portfolio project for demonstrating full-stack web development, database integration, responsive UI, reservation workflows, email ticket delivery, and cloud deployment.
+Moonlight Cinema is a cinema reservation web application built as a portfolio project for demonstrating full-stack web development, database integration, responsive UI, reservation workflows, email ticket delivery, admin management features, and cloud deployment.
 
-The application allows users to browse movies, view movie details, select available screening times, choose seats, create reservations, receive an email ticket with a QR code, view their tickets, and cancel reservations. The project also includes an admin side for managing cinema data such as movies, screenings, halls, seats, reservations, and pricing.
+The application allows users to browse movies, view movie details, select available screening times, choose seats, create reservations, receive an email ticket with a QR code, view their tickets, and cancel reservations. The project also includes an admin side for managing cinema data such as movies, screenings, halls, seats, reservations, pricing, and statistics.
 
 ## Live Demo
 
@@ -49,11 +49,13 @@ This project was developed by:
 
 ### Admin Features
 
+- Admin dashboard
 - Manage movies
 - Manage screenings
 - Manage halls and seats
 - View and manage reservations
 - Configure pricing
+- View reservation statistics and charts
 - Control cinema-related data through the admin interface
 
 ## Tech Stack
@@ -69,60 +71,75 @@ This project was developed by:
 
 ## Screenshots
 
-### Home Page
+### User Interface
 
-![Home page](screenshots/home-desktop.png)
+#### Home Page
 
-### Movie Details
+![Home page](docs/screenshots/app/home-desktop.png)
 
-![Movie details](screenshots/movie-details-desktop.png)
+#### Movie Details
 
-### Seat Selection
+![Movie details](docs/screenshots/app/movie-details-desktop.png)
 
-![Seat selection](screenshots/seat-selection-desktop.png)
+#### Seat Selection
 
-### Reservation Modal - First Step
+![Seat selection](docs/screenshots/app/seat-selection-desktop.png)
 
-![Reservation modal first step](screenshots/reservation-modal-first-desktop.PNG)
+#### Reservation Modal - First Step
 
-### Reservation Modal - Second Step
+![Reservation modal first step](docs/screenshots/app/reservation-modal-first-desktop.PNG)
 
-![Reservation modal second step](screenshots/reservation-modal-second-desktop.PNG)
+#### Reservation Modal - Second Step
 
-### Ticket Email
+![Reservation modal second step](docs/screenshots/app/reservation-modal-second-desktop.PNG)
 
-![Ticket email](screenshots/mail.png)
+#### Ticket Email
 
-### Mobile Tickets
+![Ticket email](docs/screenshots/app/mail.png)
 
-![Mobile tickets](screenshots/my-tickets-mobile.png)
+#### Mobile Tickets
+
+![Mobile tickets](docs/screenshots/app/my-tickets-mobile.png)
+
+### Admin Interface
+
+#### Admin Panel
+
+![Admin panel](docs/screenshots/app/admin-panel.png)
+
+#### Admin Add Screening
+
+![Admin add screening](docs/screenshots/app/admin-add-screening.png)
+
+#### Admin All Screenings
+
+![Admin all screenings](docs/screenshots/app/admin-all-screenings.png)
+
+#### Admin Auto Generator
+
+![Admin auto generator](docs/screenshots/app/admin-auto-generator.png)
+
+#### Admin Reservations Chart
+
+![Admin reservations chart](docs/screenshots/app/admin-reservations-chart.png)
+
+#### Admin Statistics
+
+![Admin statistics](docs/screenshots/app/admin-statistics.png)
 
 ## Project Structure
 
 ```text
-moonlight-cinema-app/
-├── .github/
-├── app/
-│   ├── config.php
-│   ├── bootstrap.php
-│   ├── Database.php
-│   ├── Auth.php
-│   ├── Mailer.php
-│   ├── CinemaRepository.php
-│   └── helpers.php
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── images/
-├── screenshots/
-├── storage/
-├── vendor/
+moonlight-cinema/
+├── docs/
+│   └── screenshots/
+│       └── app/
+├── setup/
+├── src/
+│   └── wp-content/
 ├── .gitignore
-├── .htaccess
-├── README.md
-├── README_AZURE_DEPLOY.md
-├── index.php
-└── web.config
+├── LICENSE
+└── README.md
 ```
 
 ## How to Run Locally
@@ -139,11 +156,13 @@ Before running the project locally, make sure you have installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Sulejman-Zekotic/moonlight-cinema-app.git
-cd moonlight-cinema-app
+git clone https://github.com/aminaahmic/moonlight-cinemaa.git
+cd moonlight-cinemaa
 ```
 
 ### 2. Install Dependencies
+
+If the project contains a `composer.json` file, install dependencies with:
 
 ```bash
 composer install
@@ -154,12 +173,6 @@ composer install
 The application can be configured to use SQLite or MySQL.
 
 For local development, SQLite is the easiest option.
-
-Create a local SQLite database file inside the `storage` folder, for example:
-
-```text
-storage/database.sqlite
-```
 
 Example SQLite configuration:
 
@@ -215,23 +228,11 @@ Open the app in your browser:
 http://localhost:8000
 ```
 
-### 6. Admin Access
-
-If the application does not already contain an admin user, an admin account should be created through the project setup logic or directly in the local development database.
-
-Admin credentials should not be committed to the repository.
-
 ## Deployment
 
 The application is deployed on Azure App Service.
 
-Deployment notes are available in:
-
-```text
-README_AZURE_DEPLOY.md
-```
-
-The Azure deployment includes configuration for:
+The deployment setup includes configuration for:
 
 - PHP hosting
 - Application routing
@@ -243,10 +244,11 @@ The Azure deployment includes configuration for:
 
 ## Documentation
 
-Additional project documentation:
+Additional project documentation and assets:
 
-- `README_AZURE_DEPLOY.md` - Azure deployment notes
-- `screenshots/` - Application screenshots used in the README
+- `docs/screenshots/app/` - Application screenshots used in the README
+- `setup/` - Setup or deployment-related files
+- `src/wp-content/` - Main WordPress/PHP application content
 
 ## Security Notes
 
