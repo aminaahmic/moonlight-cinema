@@ -6,7 +6,7 @@ The application allows users to browse movies, view movie details, select availa
 
 ## Live Demo
 
-[Open live demo](https://moonlightcinema-afgwhdb4ffhpcsh7.northeurope-01.azurewebsites.net)
+[Open live demo](https://moonlight-cinema.freedev.app/?i=1)
 
 > Note: This is a demo/portfolio application. It does not use real payment processing.
 
